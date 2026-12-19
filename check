@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B - <<'PY'
+import os
+import sys
+
+for root, dirs, files in os.walk('.', followlinks=False):
+    for name in dirs + files:
+        path = os.path.join(root, name)
+        if os.path.islink(path):
+            sys.exit('symlink: ' + path)
+    if '.git' in dirs:
+        dirs.remove('.git')
+    for name in files:
+        path = os.path.join(root, name)
+        try:
+            with open(path, 'rb') as source:
+                data = source.read()
+            if b'\0' in data:
+                sys.exit('NUL byte: ' + path)
+            data.decode('utf-8')
+        except (OSError, UnicodeDecodeError):
+            sys.exit('unreadable or invalid UTF-8: ' + path)
+PY
+python3 -B -m unittest discover -s tests -t .
