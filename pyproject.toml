@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghsa-id-check"
+version = "0.1.0"
+requires-python = ">=3.9"
+license = "MIT"
+description = "Check one saved GHSA identifier against the published advisory pattern."
+keywords = ["ghsa", "advisory", "identifier", "security", "syntax", "offline", "cli"]
+dependencies = []
+
+[project.scripts]
+ghsa-id-check = "ghsa_id_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/ghsa-id-check"
+Issues = "https://github.com/bde-labs/ghsa-id-check/issues"
+
+[tool.setuptools]
+packages = ["ghsa_id_check"]
